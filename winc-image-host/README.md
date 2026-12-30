@@ -17,9 +17,10 @@ Winc 代码插件。把剪贴板里的图片上传到 GitHub 仓库，并在当�
 
 1. macOS
 2. Winc 0.4.0 或更高版本
-3. `python3` 在 `PATH` 中
-4. 一个已初始化的 GitHub 仓库，建议公开
-5. 一个能写入该仓库 Contents 的 Token
+3. 一个已初始化的 GitHub 仓库，建议公开
+4. 一个能写入该仓库 Contents 的 Token
+
+当前只支持 macOS。插件自带编译好的程序，不需要安装 Python。Windows 和 Linux 暂不兼容。
 
 Fine-grained token 需要该仓库的 **Contents: Read and write**。Classic token 需要 `repo` 权限。
 
@@ -39,14 +40,14 @@ https://github.com/xee2211/images
 
 4. 如果提示选择插件，选 `winc-image-host`
 5. 开启插件，并批准这些权限：
-   - 启动 `python3`
+   - 启动插件自带的程序
    - 读写本机可访问的文件
 6. 打开插件设置，填写 **GitHub Token**
 
 ### 从本地目录安装
 
 1. 打开「设置 → 插件 → 添加插件 → 加载开发插件」
-2. 选择本目录 `winc-image-host`
+2. 选择本目录 `image-host`，或仓库中的 `winc-image-host`
 3. 开启插件并批准权限
 4. 填写 GitHub Token
 
@@ -103,11 +104,17 @@ https://github.com/xee2211/images
 **上传成功但图片暂时打不开**  
 jsDelivr 可能有短暂缓存。可以稍等再刷新，或把链接形式改成 GitHub Raw。
 
-**修改了 `main.py` 但行为没变**  
+**修改了程序但行为没变**  
 在插件菜单中选择重新启动进程。只改 `plugin.json` 或语言文件时，Winc 会自动重新读取。
 
 ## 开发
 
+本机编译优先使用 ServBay 的 Rust：
+
 ```sh
-winc plugin check winc-image-host
+/Applications/ServBay/bin/cargo build --release
+mkdir -p .winc-bin
+cp target/release/winc-image-host .winc-bin/winc-image-host
+chmod +x .winc-bin/winc-image-host
+winc plugin check .
 ```
