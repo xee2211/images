@@ -1,0 +1,21 @@
+{
+  "plugin.name": "Markdown Image Host",
+  "plugin.description": "Upload a clipboard image to a GitHub repository and insert the remote link into Markdown.",
+  "setting.owner.title": "GitHub owner",
+  "setting.owner.description": "User or organization that owns the image repository. Leave empty to use xee2211.",
+  "setting.repo.title": "Repository",
+  "setting.repo.description": "Repository used to store images. A public repository is recommended. Leave empty to use images.",
+  "setting.branch.title": "Branch",
+  "setting.branch.description": "Branch to upload to. Leave empty to use Picture.",
+  "setting.pathPrefix.title": "Path prefix",
+  "setting.pathPrefix.description": "Directory inside the repository. Leave empty to use img/doc.",
+  "setting.urlStyle.title": "URL style",
+  "setting.urlStyle.description": "Public image URL inserted into the document. Defaults to jsDelivr.",
+  "setting.urlStyle.jsdelivr": "jsDelivr CDN",
+  "setting.urlStyle.raw": "GitHub Raw",
+  "setting.token.title": "GitHub token",
+  "setting.token.description": "A token that can write repository contents. The value is stored in the system keychain.",
+  "menu.uploadClipboard": "Upload Clipboard Image",
+  "error.noFileAccess": "The plugin cannot read the current document. Allow access to files outside the workspace in the plugin settings.",
+  "error.editorFailed": "Could not read the current document: "
+}

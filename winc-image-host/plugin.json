@@ -1,0 +1,90 @@
+{
+  "$schema": "https://winc.si/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "type": "code",
+  "id": "local.image-host",
+  "name": "%plugin.name%",
+  "description": "%plugin.description%",
+  "version": "0.1.2",
+  "winc": ">=0.4.0",
+  "license": "MIT",
+  "categories": ["tools"],
+  "platforms": ["macos"],
+  "permissions": [
+    { "kind": "process", "command": "python3" },
+    { "kind": "file", "scope": "all" }
+  ],
+  "requires": [{ "program": "python3" }],
+  "main": {
+    "command": "python3 ${plugin:dir}/main.py",
+    "platforms": ["macos"]
+  },
+  "contributes": {
+    "settings": [
+      {
+        "key": "owner",
+        "title": "%setting.owner.title%",
+        "description": "%setting.owner.description%",
+        "type": "string",
+        "default": "xee2211",
+        "placeholder": "xee2211"
+      },
+      {
+        "key": "repo",
+        "title": "%setting.repo.title%",
+        "description": "%setting.repo.description%",
+        "type": "string",
+        "default": "images",
+        "placeholder": "images"
+      },
+      {
+        "key": "branch",
+        "title": "%setting.branch.title%",
+        "description": "%setting.branch.description%",
+        "type": "string",
+        "default": "Picture",
+        "placeholder": "Picture"
+      },
+      {
+        "key": "pathPrefix",
+        "title": "%setting.pathPrefix.title%",
+        "description": "%setting.pathPrefix.description%",
+        "type": "string",
+        "default": "img/doc",
+        "placeholder": "img/doc"
+      },
+      {
+        "key": "urlStyle",
+        "title": "%setting.urlStyle.title%",
+        "description": "%setting.urlStyle.description%",
+        "type": "choice",
+        "options": ["jsdelivr", "raw"],
+        "optionLabels": ["%setting.urlStyle.jsdelivr%", "%setting.urlStyle.raw%"],
+        "default": "jsdelivr"
+      },
+      {
+        "key": "token",
+        "title": "%setting.token.title%",
+        "description": "%setting.token.description%",
+        "type": "secret",
+        "placeholder": "ghp_..."
+      }
+    ],
+    "menus": [
+      {
+        "command": "main:local.image-host.upload-clipboard",
+        "where": ["editor", "selection"],
+        "title": "%menu.uploadClipboard%",
+        "icon": "winc:upload",
+        "when": { "extensions": ["md", "markdown"] }
+      }
+    ],
+    "keybindings": [
+      {
+        "key": "cmd+shift+u",
+        "command": "main:local.image-host.upload-clipboard",
+        "language": "markdown"
+      }
+    ]
+  }
+}

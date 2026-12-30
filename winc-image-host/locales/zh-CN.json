@@ -1,0 +1,21 @@
+{
+  "plugin.name": "Markdown 图床",
+  "plugin.description": "把剪贴板图片上传到 GitHub 仓库，并在 Markdown 中插入远程链接。",
+  "setting.owner.title": "GitHub 用户或组织",
+  "setting.owner.description": "图片仓库所属的用户名或组织名。留空则使用 xee2211。",
+  "setting.repo.title": "仓库名",
+  "setting.repo.description": "用来存放图片的仓库。建议使用公开仓库。留空则使用 images。",
+  "setting.branch.title": "分支",
+  "setting.branch.description": "上传到的分支。留空则使用 Picture。",
+  "setting.pathPrefix.title": "仓库内目录",
+  "setting.pathPrefix.description": "图片保存在仓库中的目录。留空则使用 img/doc。",
+  "setting.urlStyle.title": "链接形式",
+  "setting.urlStyle.description": "插入文档时使用的公开图片地址。默认 jsDelivr。",
+  "setting.urlStyle.jsdelivr": "jsDelivr CDN",
+  "setting.urlStyle.raw": "GitHub Raw",
+  "setting.token.title": "GitHub Token",
+  "setting.token.description": "需要能写入该仓库 Contents 的 Token。值保存在系统钥匙串中。",
+  "menu.uploadClipboard": "上传剪贴板图片",
+  "error.noFileAccess": "插件没有读取当前文档的权限。请在插件设置中允许访问工作区以外的文件。",
+  "error.editorFailed": "无法读取当前文档："
+}
